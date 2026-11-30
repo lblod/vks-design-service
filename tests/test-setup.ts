@@ -33,6 +33,7 @@ export const dbtest = baseTest.extend<{
       const database = composeEnv.getContainer('database-1');
       const endpoint = `http://${database.getHost()}:${database.getFirstMappedPort()}/sparql`;
       process.env['MU_SPARQL_ENDPOINT'] = endpoint;
+      process.env['ALLOW_MU_AUTH_SUDO'] = 'true';
       await wipeDB();
 
       // this is where the suite will run, cause this fixture is scoped to the file
@@ -41,6 +42,7 @@ export const dbtest = baseTest.extend<{
       // here we do the cleanup
       await composeEnv.down();
       process.env['MU_SPARQL_ENDPOINT'] = undefined;
+      process.env['ALLOW_MU_AUTH_SUDO'] = undefined;
     },
     { auto: true, scope: 'file' },
   ],

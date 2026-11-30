@@ -6,27 +6,33 @@ import { seedDB } from '../../db-utils.ts';
 import { dbtest } from '../../test-setup.ts';
 import { signalisationDesignWithMeasure } from '../../fixtures/signalisation-design-with-measure.ts';
 import { mockMowMeasure } from '../../fixtures/mock-mow-measure.ts';
+import { seedSession, withSession } from '../../fixtures/session.ts';
 describe('/ar-designs/:id/measures-concepts route', () => {
-  beforeEach(async () =>
-    seedDB([signalisationDesignWithMeasure, ...mockMowMeasure]),
-  );
+  beforeEach(async () => {
+    await seedDB([signalisationDesignWithMeasure, ...mockMowMeasure]);
+    await seedSession();
+  });
 
   dbtest('route returns 404 with invalid id', async () => {
-    const response = await request(myapp).get(
-      '/ar-designs/00invalid00/measure-concepts',
+    const response = await withSession(
+      request(myapp).get('/ar-designs/00invalid00/measure-concepts'),
     );
     expect(response.statusCode).toEqual(404);
   });
   dbtest('route exists if given valid id', async () => {
-    const response = await request(myapp).get(
-      '/ar-designs/f9d96c3cba89ed71e9441d929095b7cf/measure-designs',
+    const response = await withSession(
+      request(myapp).get(
+        '/ar-designs/f9d96c3cba89ed71e9441d929095b7cf/measure-designs',
+      ),
     );
     expect(response.statusCode).toEqual(200);
   });
 
   dbtest('route returns valid jsonApi response', async () => {
-    const response = await request(myapp).get(
-      '/ar-designs/f9d96c3cba89ed71e9441d929095b7cf/measure-designs',
+    const response = await withSession(
+      request(myapp).get(
+        '/ar-designs/f9d96c3cba89ed71e9441d929095b7cf/measure-designs',
+      ),
     );
     const body = response.body;
     expect(response.statusCode).toEqual(200);

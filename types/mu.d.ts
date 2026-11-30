@@ -42,7 +42,7 @@ declare module 'mu' {
     query: string,
     opts?: UserOptions,
   ) => Promise<SparqlResponse<ObjOrIsAsk>>;
-  export const update: (query: string) => Promise<void>;
+  export const update: (query: string, opts?: UserOptions) => Promise<void>;
   export const uuid: () => string;
   export const sparqlEscape: (value: unknown, type: string) => string;
   export const sparqlEscapeString: (value: string) => string;

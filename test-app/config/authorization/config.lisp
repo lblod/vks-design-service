@@ -54,6 +54,9 @@
   (_ -> _)) ; public allows ANY TYPE -> ANY PREDICATE in the direction
             ; of the arrow
 
+(define-graph session-graph ("http://mu.semte.ch/graphs/sessions")
+  ("session:Session" -> _)
+)
 ;; Example:
 ;; (define-graph company ("http://mu.semte.ch/graphs/companies/")
 ;;   ("foaf:OnlineAccount"
