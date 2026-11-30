@@ -2,14 +2,17 @@ import request from 'supertest';
 import { beforeEach, describe, expect } from 'vitest';
 import { myapp } from '../../../app.ts';
 import { validate } from '../../validate-jsonapi.ts';
-import { seedDB } from '../../db-utils.ts';
+import { seedDB, AWV_LDES_GRAPH } from '../../db-utils.ts';
 import { dbtest } from '../../test-setup.ts';
 import { signalisationDesignWithMeasure } from '../../fixtures/signalisation-design-with-measure.ts';
 import { mockMowMeasure } from '../../fixtures/mock-mow-measure.ts';
 import { seedSession, withSession } from '../../fixtures/session.ts';
 describe('/ar-designs/:id/measures-concepts route', () => {
   beforeEach(async () => {
-    await seedDB([signalisationDesignWithMeasure, ...mockMowMeasure]);
+    // The design data is read from the awv/ldes graph, while the measure
+    // concept data (mockMowMeasure) is read from the default graph.
+    await seedDB(signalisationDesignWithMeasure, { graph: AWV_LDES_GRAPH });
+    await seedDB(mockMowMeasure);
     await seedSession();
   });
 

@@ -52,4 +52,11 @@ export const signalisationDesignWithMeasure = `
 <https://does.not.resolve/HeeftOntwerp/AO-8g2R0_ec7d4e7a-864d-494c-9076-7f33b0fbc412/2025-10-06T07:30:25.384079873>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.doel>	<https://data.vlaanderen.be/ns/mobiliteit#aanvullendreglementontwerp/AO-8g2R0> .
 <https://does.not.resolve/ontwerp/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#VLAGAIMObject.assetId>	<http://mu.semte.ch/blank#1aa8db8a-2d37-4b48-96fb-b4593e72abc3> .
 <https://does.not.resolve/ontwerp/O-sgD8j>	<https://data.vlaanderen.be/ns/mobiliteit#SignalisatieOntwerp.naam>	"Test ABB"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.bron>	<https://does.not.resolve/ontwerp/O-sgD8j> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.doel>	<https://data.vlaanderen.be/id/organisatie/OVO000550> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#VLAGAIMObject.typeURI>	<https://wegenenverkeer.data.vlaanderen.be/ns/onderdeel#HeeftBetrokkene> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<https://wegenenverkeer.data.vlaanderen.be/ns/onderdeel#HeeftBetrokkene> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#AIMDBStatus.isActief>	"true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<http://purl.org/dc/terms/issued>	"2025-10-06T07:30:25.384Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#VLAGAIMObject.assetId>	<http://mu.semte.ch/blank#2b6f1d4e-7c3a-4e8f-9a21-0d5c6e7f8a9b> .
 `;
