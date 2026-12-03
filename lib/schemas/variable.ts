@@ -19,14 +19,14 @@ export const stvCodec = z.codec(
   },
 );
 // Represents template variables, not signal variables
-export const variableSchema = z.strictObject({
+export const variableSchema = z.object({
   uri: z.string(),
   id: z.string(),
   label: z.string(),
   type: z.string(),
   source: z.string().default(getMowSparqlEndpoint()),
-  codelist: z.string().optional(),
-  correspondingSignVar: z.string().optional(),
+  codelist: z.string().nullable(),
+  correspondingSignVar: z.string().nullable(),
   defaultValue: stringToVariableValue.optional(),
 });
 
