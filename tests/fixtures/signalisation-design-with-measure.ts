@@ -59,4 +59,15 @@ export const signalisationDesignWithMeasure = `
 <https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#AIMDBStatus.isActief>	"true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<http://purl.org/dc/terms/issued>	"2025-10-06T07:30:25.384Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
 <https://does.not.resolve/HeeftBetrokkene/O-sgD8j>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#VLAGAIMObject.assetId>	<http://mu.semte.ch/blank#2b6f1d4e-7c3a-4e8f-9a21-0d5c6e7f8a9b> .
+<https://data.vlaanderen.be/ns/mobiliteit#verkeersbordverkeersteken/1faef99e-aaaa-4bbb-8ccc-000000000001>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<https://data.vlaanderen.be/ns/mobiliteit#VerkeersbordVerkeersteken> .
+<https://data.vlaanderen.be/ns/mobiliteit#verkeersbordverkeersteken/1faef99e-aaaa-4bbb-8ccc-000000000001>	<http://mu.semte.ch/vocabularies/core/uuid>	"1faef99e-aaaa-4bbb-8ccc-000000000001" .
+<https://does.not.resolve/WordtAangeduidDoor/M-luDiG_1faef99e>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.bron>	<https://data.vlaanderen.be/ns/mobiliteit#maatregelontwerp/M-luDiG> .
+<https://does.not.resolve/WordtAangeduidDoor/M-luDiG_1faef99e>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.doel>	<https://data.vlaanderen.be/ns/mobiliteit#verkeersbordverkeersteken/1faef99e-aaaa-4bbb-8ccc-000000000001> .
+<https://does.not.resolve/WordtAangeduidDoor/M-luDiG_1faef99e>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<https://wegenenverkeer.data.vlaanderen.be/ns/onderdeel#WordtAangeduidDoor> .
+<https://does.not.resolve/IsGebaseerdOp/1faef99e_signal>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.bron>	<https://data.vlaanderen.be/ns/mobiliteit#verkeersbordverkeersteken/1faef99e-aaaa-4bbb-8ccc-000000000001> .
+<https://does.not.resolve/IsGebaseerdOp/1faef99e_signal>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.doel>	<http://data.vlaanderen.be/id/concept/Verkeersbordconcept/1c6110b80aad28134ee6cc79cf506a65a0488d1c649841e152ffbdb5031bb5ee> .
+<https://does.not.resolve/IsGebaseerdOp/1faef99e_signal>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<https://wegenenverkeer.data.vlaanderen.be/ns/onderdeel#IsGebaseerdOp> .
+<https://does.not.resolve/HeeftOntwerp/1faef99e_signal>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.bron>	<https://data.vlaanderen.be/ns/mobiliteit#verkeersbordverkeersteken/1faef99e-aaaa-4bbb-8ccc-000000000001> .
+<https://does.not.resolve/HeeftOntwerp/1faef99e_signal>	<https://wegenenverkeer.data.vlaanderen.be/ns/implementatieelement#RelatieObject.doel>	<https://data.vlaanderen.be/ns/mobiliteit#ontwerpverkeersteken/ec7d4e7a-864d-494c-9076-7f33b0fbc412> .
+<https://does.not.resolve/HeeftOntwerp/1faef99e_signal>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<https://wegenenverkeer.data.vlaanderen.be/ns/onderdeel#HeeftOntwerp> .
 `;
