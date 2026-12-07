@@ -14,6 +14,7 @@ import {
   trafficSignalSchema,
   trafficSignalWithIncludes,
 } from './traffic-signal';
+import { trafficSignalListItemWithIncludes } from './traffic-signal-list-item';
 import {
   TRAFFIC_SIGNAL_CONCEPT_TYPE,
   trafficSignalConceptSchema,
@@ -110,6 +111,9 @@ export function includesForMeasureDesign(measureDesign: MeasureDesign) {
   } = measureDesign;
   return [
     measureConceptToJson(measureConcept),
+    ...measureConcept.signalConceptListItems.flatMap(
+      trafficSignalListItemWithIncludes,
+    ),
     ...trafficSignals.flatMap(trafficSignalWithIncludes),
     ...variableInstances.flatMap(variableInstanceWithIncludes),
     ...unusedSignalConcepts.flatMap(trafficSignalConceptWithIncludes),

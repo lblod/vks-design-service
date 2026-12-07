@@ -11,6 +11,7 @@ import { roadSignCategoryJsonSchema } from '../../schemas/road-sign-category.ts'
 import { instructionJsonSchema } from '../../schemas/instruction.ts';
 import { trafficSignalJsonSchema } from '../../schemas/traffic-signal.ts';
 import { measureConceptJsonSchema } from '../../schemas/measure-concept.ts';
+import { trafficSignalListItemJsonSchema } from '../../schemas/traffic-signal-list-item.ts';
 import {
   includesForMeasureDesign,
   measureDesignJsonSchema,
@@ -24,6 +25,7 @@ const measureDesignsJsonSchema = jsonApiSchema(
   z.array(
     z.union([
       measureConceptJsonSchema,
+      trafficSignalListItemJsonSchema,
       trafficSignalJsonSchema,
       trafficSignalConceptJsonSchema,
       roadSignCategoryJsonSchema,
