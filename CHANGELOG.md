@@ -1,5 +1,12 @@
 # vks-design-service
 
+## 1.0.0
+
+### Major Changes
+
+- [#23](https://github.com/lblod/vks-design-service/pull/23) [`abf5b91`](https://github.com/lblod/vks-design-service/commit/abf5b91e12c7f7b1cd5de5ff6e6624284db8079a) Thanks [@lagartoverde](https://github.com/lagartoverde)! - Changed MOW_ENDPOINT to MOW_BASE_URL, if your mow endpoint was http://roadsigns.lblod.info/sparql your MOW_BASE_URL should be http://roadsigns.lblod.info/
+  Added instructions and mainSigns to the query of the traffic signal concepts
+
 ## 0.5.2
 
 ### Patch Changes
