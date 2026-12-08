@@ -7,7 +7,8 @@
   "scripts": {
     "test": "vitest",
     "lint": "eslint",
-    "release": "release-it"
+    "release": "release-it",
+    "session": "tsx tools/session.ts"
   },
   "author": "redpencil.io",
   "license": "MIT",
@@ -32,6 +33,7 @@
     "release-it": "^16.0.0",
     "supertest": "^7.1.4",
     "testcontainers": "^11.7.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.45.0",
     "vitest": "^3.2.4"

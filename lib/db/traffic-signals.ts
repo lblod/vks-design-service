@@ -16,9 +16,7 @@ export async function getTrafficSignals(
   opts: GetQueryOpts = {},
 ): Promise<TrafficSignal[]> {
   const { ids, uris } = opts;
-
-  const result = await query(
-    /* sparql */ `
+  const queryStr = /* sparql */ `
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
     PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>
@@ -56,9 +54,9 @@ export async function getTrafficSignals(
         ${uris ? uriValuesClause(uris) : ''}
       }
     } 
-  `,
-    { sudo: true },
-  );
+  `;
+
+  const result = await query(queryStr, { sudo: true });
   const bindings = result.results.bindings;
   const trafficSignals = z
     .array(
@@ -74,7 +72,12 @@ export async function getTrafficSignals(
     const concept = await getTrafficSignalConceptByUri(
       trafficSignal.trafficSignalConcept as string,
     );
+    if (!concept) {
+      console.log('missing concept for: ', trafficSignal);
+    }
     trafficSignal.trafficSignalConcept = concept!;
   }
+  console.log('modified trafficSignals');
+  console.dir(trafficSignals);
   return z.array(trafficSignalSchema).parse(trafficSignals);
 }

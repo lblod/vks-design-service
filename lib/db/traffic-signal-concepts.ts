@@ -110,8 +110,7 @@ const typeValuesPattern = /* sparql */ `
 export async function getTrafficSignalConcepts(opts: GetQueryOpts = {}) {
   const { ids, uris } = opts;
 
-  const response = await query<TrafficSignalConceptBinding>(
-    /* sparql */ `
+  const queryStr = /* sparql */ `
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
     PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>
@@ -153,12 +152,17 @@ export async function getTrafficSignalConcepts(opts: GetQueryOpts = {}) {
       ${ids ? idValuesClause(ids) : ''}
       ${uris ? uriValuesClause(uris) : ''}
     }
-  `,
-    {
-      endpoint: getMowSparqlEndpoint(),
-    },
-  );
+  `;
+  const response = await query<TrafficSignalConceptBinding>(queryStr, {
+    endpoint: getMowSparqlEndpoint(),
+  });
+  console.log('received bindings');
+  console.dir(response.results.bindings);
+  if (response.results.bindings.length === 0) {
+    console.log(queryStr);
+  }
   const groupedConcepts = groupBindingsByConcept(response.results.bindings);
+  console.dir(groupedConcepts);
   return z.array(trafficSignalConceptSchema).parse(
     [...groupedConcepts.values()].map((groupedConcept) => {
       const { categories, instructions, mainSigns, ...concept } =
