@@ -157,7 +157,6 @@ export async function getTrafficSignalConcepts(opts: GetQueryOpts = {}) {
     endpoint: getMowSparqlEndpoint(),
   });
   const groupedConcepts = groupBindingsByConcept(response.results.bindings);
-  console.dir(groupedConcepts);
   return z.array(trafficSignalConceptSchema).parse(
     [...groupedConcepts.values()].map((groupedConcept) => {
       const { categories, instructions, mainSigns, ...concept } =
