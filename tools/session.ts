@@ -1,4 +1,6 @@
 /**
+ * AI-generated - only use for testing
+ *
  * Seed and clean a fake `mu-identifier` session against a raw Virtuoso
  * endpoint, so the service can be called locally with a `mu-session-id`
  * header instead of going through the login flow.
@@ -111,6 +113,8 @@ function parseArgs(argv: string[]): Options {
       case '-h':
         console.log(USAGE);
         process.exit(0);
+      // process.exit functions as a break, but eslint doesn't detect it
+      // eslint-disable-next-line no-fallthrough
       default:
         fail(`Unknown argument "${arg}"\n\n${USAGE}`);
     }
@@ -191,6 +195,7 @@ async function request(url: string, init?: RequestInit): Promise<Response> {
 function escapeUri(value: string): string {
   // Same restrictions as sparqlEscapeUri from `mu`: no '<', '>', spaces,
   // quotes, braces or control characters, so the URI fits between <...>.
+  // eslint-disable-next-line no-control-regex
   if (/[<>"{}|^`\\\s\x00-\x1f]/.test(value)) {
     fail(`Invalid URI: ${value}`);
   }
@@ -352,15 +357,21 @@ function printUnits(units: Unit[], counts: Map<string, number>): void {
 async function resolveUnit(options: Options): Promise<string> {
   if (options.unit !== undefined) return escapeUri(options.unit);
   if (options.name === undefined) {
-    fail(`Pass --unit or --name to pick the unit the session acts as\n\n${USAGE}`);
+    fail(
+      `Pass --unit or --name to pick the unit the session acts as\n\n${USAGE}`,
+    );
   }
   const units = await findUnits(options.endpoint, options.name);
   if (units.length === 0) {
-    fail(`No besluit:Bestuurseenheid in ${PUBLIC_GRAPH} matches "${options.name}"`);
+    fail(
+      `No besluit:Bestuurseenheid in ${PUBLIC_GRAPH} matches "${options.name}"`,
+    );
   }
   const counts = await countDesigns(options.endpoint, units);
   if (units.length > 1) {
-    console.error(`"${options.name}" matches ${units.length} units, pass --unit with one of:`);
+    console.error(
+      `"${options.name}" matches ${units.length} units, pass --unit with one of:`,
+    );
     printUnits(units, counts);
     process.exit(1);
   }
@@ -372,7 +383,9 @@ async function resolveUnit(options: Options): Promise<string> {
 
 async function seed(options: Options): Promise<void> {
   const unit = await resolveUnit(options);
-  const session = escapeUri(options.session ?? `${SESSION_PREFIX}${randomUUID()}`);
+  const session = escapeUri(
+    options.session ?? `${SESSION_PREFIX}${randomUUID()}`,
+  );
 
   const linkOrganisation =
     options.ovo === undefined
@@ -445,7 +458,9 @@ async function clean(options: Options): Promise<void> {
     }
     `,
   );
-  console.log(`Deleted the sessions under ${SESSION_PREFIX} (owl:sameAs links are kept).`);
+  console.log(
+    `Deleted the sessions under ${SESSION_PREFIX} (owl:sameAs links are kept).`,
+  );
 }
 
 async function main(): Promise<void> {
