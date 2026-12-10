@@ -72,12 +72,7 @@ export async function getTrafficSignals(
     const concept = await getTrafficSignalConceptByUri(
       trafficSignal.trafficSignalConcept as string,
     );
-    if (!concept) {
-      console.log('missing concept for: ', trafficSignal);
-    }
     trafficSignal.trafficSignalConcept = concept!;
   }
-  console.log('modified trafficSignals');
-  console.dir(trafficSignals);
   return z.array(trafficSignalSchema).parse(trafficSignals);
 }

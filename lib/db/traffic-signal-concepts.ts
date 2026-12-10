@@ -156,11 +156,6 @@ export async function getTrafficSignalConcepts(opts: GetQueryOpts = {}) {
   const response = await query<TrafficSignalConceptBinding>(queryStr, {
     endpoint: getMowSparqlEndpoint(),
   });
-  console.log('received bindings');
-  console.dir(response.results.bindings);
-  if (response.results.bindings.length === 0) {
-    console.log(queryStr);
-  }
   const groupedConcepts = groupBindingsByConcept(response.results.bindings);
   console.dir(groupedConcepts);
   return z.array(trafficSignalConceptSchema).parse(
