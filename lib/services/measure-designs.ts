@@ -59,7 +59,9 @@ const MeasureDesignsService = {
             ),
           ];
           const measureSignalConceptUris =
-            measureConceptResolved.signalConcepts;
+            measureConceptResolved.signalConceptListItems.map(
+              (item) => item.signalConcept.uri,
+            );
           const unusedSignalConceptUris = measureSignalConceptUris.filter(
             (included) => !usedSignalConceptUris.includes(included),
           );

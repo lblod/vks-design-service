@@ -8,11 +8,22 @@ import { getMowSparqlEndpoint } from '../environment.ts';
 import { measureConceptSchema } from '../schemas/measure-concept.ts';
 import { objectify } from '../utils/sparql.ts';
 import { query } from 'mu';
+import { getTrafficSignalConcepts } from './traffic-signal-concepts.ts';
+
+type MeasureConceptBinding = {
+  id: string;
+  uri: string;
+  label: string;
+  rawTemplateString: string;
+  templateString: string;
+  variables: string;
+  listItems: string;
+};
 
 export async function getMeasureConcepts(opts: GetQueryOpts = {}) {
   const { ids, uris } = opts;
 
-  const result = await query(
+  const result = await query<MeasureConceptBinding>(
     /* sparql */ `
     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
@@ -29,14 +40,26 @@ export async function getMeasureConcepts(opts: GetQueryOpts = {}) {
       ?rawTemplateString 
       ?templateString
       (GROUP_CONCAT(DISTINCT str(?variable); SEPARATOR=",") as ?variables) 
-      (GROUP_CONCAT(DISTINCT str(?signalConcept); SEPARATOR=",") as ?signalConcepts)
+      (GROUP_CONCAT(
+        DISTINCT CONCAT(
+          str(?position), "|",
+          str(?listItemId), "|",
+          str(?listItem), "|",
+          str(?signalConcept)
+        );
+        SEPARATOR=","
+      ) as ?listItems)
     WHERE {
       ?uri 
         a mobiliteit:Mobiliteitmaatregelconcept;
         mu:uuid ?id;
         skos:prefLabel ?label;
-        mobiliteit:heeftVerkeerstekenLijstItem/schema:item ?signalConcept;
+        mobiliteit:heeftVerkeerstekenLijstItem ?listItem;
         mobiliteit:Mobiliteitsmaatregelconcept.template ?template.
+      ?listItem 
+        schema:item ?signalConcept;
+        mu:uuid ?listItemId;
+        schema:position ?position.
       ?template 
         a mobiliteit:Template;
         rdf:value ?rawTemplateString;
@@ -61,12 +84,52 @@ export async function getMeasureConcepts(opts: GetQueryOpts = {}) {
   );
 
   const bindings = result.results.bindings;
+  const objectified = bindings.map(objectify);
+
+  const listItemsByUri = objectified.map((obj) => {
+    const rawListItems = obj['listItems'] ?? '';
+    return rawListItems
+      .split(',')
+      .filter((entry) => entry.length > 0)
+      .map((entry) => {
+        const [position, id, uri, conceptUri] = entry.split('|');
+        return {
+          position: Number(position),
+          id: id ?? '',
+          uri: uri ?? '',
+          conceptUri: conceptUri ?? '',
+        };
+      });
+  });
+
+  const conceptUris = [
+    ...new Set(listItemsByUri.flat().map((item) => item.conceptUri)),
+  ];
+  const signalConcepts =
+    conceptUris.length > 0
+      ? await getTrafficSignalConcepts({ uris: conceptUris })
+      : [];
+  const conceptByUri = new Map(
+    signalConcepts.map((concept) => [concept.uri, concept]),
+  );
+
   return z.array(measureConceptSchema).parse(
-    bindings.map(objectify).map((obj) => ({
-      ...obj,
-      variables: obj['variables']?.split(','),
-      signalConcepts: obj['signalConcepts']?.split(','),
-    })),
+    objectified.map((obj, index) => {
+      const { listItems: _listItems, ...rest } = obj;
+      return {
+        ...rest,
+        variables: obj['variables']?.split(','),
+        signalConceptListItems: (listItemsByUri[index] ?? [])
+          .toSorted((a, b) => a.position - b.position)
+          .map((item) => ({
+            id: item.id,
+            uri: item.uri,
+            position: item.position,
+            signalConcept: conceptByUri.get(item.conceptUri),
+          }))
+          .filter((item) => item.signalConcept !== undefined),
+      };
+    }),
   );
 }
 

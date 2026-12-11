@@ -33,12 +33,13 @@ services:
   #     - "logging=true"
   #   logging: *default-logging
   database:
-    image: semtech/sparql-parser:0.0.14
+    image: semtech/sparql-parser:0.0.15
     ports:
       - ${DB_PORT}:8890
     volumes:
       - ./config/authorization/:/config/
       - ./data/authorization/:/data/
+
     labels:
       - "logging=true"
     logging: *default-logging
