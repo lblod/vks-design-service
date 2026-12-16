@@ -1,5 +1,11 @@
 # vks-design-service
 
+## 1.1.0
+
+### Minor Changes
+
+- [#25](https://github.com/lblod/vks-design-service/pull/25) [`25c04e2`](https://github.com/lblod/vks-design-service/commit/25c04e2fa0d4c7f711743b628182b63406fc6205) Thanks [@abeforgit](https://github.com/abeforgit)! - BREAKING: return traffic-signal-list-items instead of a direct list of traffic-signals
+
 ## 1.0.0
 
 ### Major Changes
